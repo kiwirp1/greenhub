@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenHub – Norges grønneste markedsplass for utleie</title>
+  <meta name="description" content="Lei det du trenger. Lei ut det du eier. Norges grønneste markedsplass for utleie av verktøy, kjøretøy, camping, elektronikk og mer." />
+
+  <!-- Fonter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#f0fdf4", 100: "#dcfce7", 200: "#bbf7d0", 300: "#86efac",
+              400: "#4ade80", 500: "#22c55e", 600: "#16a34a", 700: "#15803d",
+              800: "#166534", 900: "#14532d", 950: "#0e3b26",
+            },
+            forest: "#0e3b26",
+            ink: "#0a1410",
+            sand: "#f5b544",
+            mist: "#f4f6f5",
+          },
+          fontFamily: {
+            display: ["'Bricolage Grotesque'", "system-ui", "sans-serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+          borderRadius: { "4xl": "2rem", "5xl": "2.5rem" },
+          boxShadow: {
+            soft: "0 2px 20px -6px rgba(10,20,16,0.10)",
+            lift: "0 18px 50px -12px rgba(10,20,16,0.22)",
+            glow: "0 8px 30px -6px rgba(34,197,94,0.45)",
+            glass: "0 20px 60px -15px rgba(10,20,16,0.30)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --surface: 255 255 255;
+      --surface-2: 244 246 245;
+      --line: 226 232 229;
+      --body: 10 20 16;
+      --muted: 99 116 108;
+    }
+    .dark {
+      --surface: 9 18 14;
+      --surface-2: 14 26 20;
+      --line: 30 46 38;
+      --body: 233 240 236;
+      --muted: 148 170 160;
+    }
+    body { background: rgb(var(--surface)); color: rgb(var(--body)); font-family: Inter, system-ui, sans-serif; }
+    .bg-surface { background-color: rgb(var(--surface)); }
+    .bg-surface-2 { background-color: rgb(var(--surface-2)); }
+    .text-body { color: rgb(var(--body)); }
+    .text-muted { color: rgb(var(--muted)); }
+    .border-line { border-color: rgb(var(--line)); }
+    .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+    /* Animert mesh-gradient */
+    .mesh {
+      background:
+        radial-gradient(at 18% 22%, rgba(34,197,94,0.30) 0px, transparent 50%),
+        radial-gradient(at 82% 14%, rgba(74,222,128,0.22) 0px, transparent 45%),
+        radial-gradient(at 70% 78%, rgba(21,128,61,0.28) 0px, transparent 50%),
+        radial-gradient(at 30% 84%, rgba(134,239,172,0.20) 0px, transparent 45%);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0%   { transform: scale(1) translate(0,0); }
+      50%  { transform: scale(1.12) translate(2%, -2%); }
+      100% { transform: scale(1.05) translate(-2%, 2%); }
+    }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+
+    /* Marquee */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee { animation: marquee 32s linear infinite; }
+    .marquee-track:hover .marquee { animation-play-state: paused; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; }
+    .reveal.in { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mesh, .floaty, .marquee { animation: none !important; }
+      .reveal { opacity: 1 !important; }
+    }
+    ::selection { background: rgba(34,197,94,0.25); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="antialiased">
+  <!-- ───────────── Navbar ───────────── -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-white shadow-glow">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none"><path d="M12 21c5-2 8-6 8-11V5l-7 2c-3 1-5 3-5 6 0 3 2 5 4 6Z" fill="currentColor"/><path d="M12 21c0-4 1-7 4-10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="font-display text-xl font-semibold tracking-tight text-body">GreenHub</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 md:flex">
+        <a href="#kategorier" class="text-sm font-medium text-muted transition-colors hover:text-body">Kategorier</a>
+        <a href="#annonser" class="text-sm font-medium text-muted transition-colors hover:text-body">Annonser</a>
+        <a href="#slik" class="text-sm font-medium text-muted transition-colors hover:text-body">Slik fungerer det</a>
+        <a href="#kart" class="text-sm font-medium text-muted transition-colors hover:text-body">Kart</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="favBtn" class="relative grid h-10 w-10 place-items-center rounded-full text-body transition-colors hover:bg-brand-500/10" aria-label="Favoritter">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.5 9 2 5.5 5.5 5.5 7.5 5.5 9 7 12 9c3-2 4.5-3.5 6.5-3.5C22 5.5 23.5 9 21.5 12.5 19 16.65 12 21 12 21Z"/></svg>
+          <span id="favCount" class="absolute -right-0.5 -top-0.5 hidden h-4 min-w-4 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">0</span>
+        </button>
+        <button id="themeBtn" class="grid h-10 w-10 place-items-center rounded-full text-body transition-colors hover:bg-brand-500/10" aria-label="Bytt tema">
+          <svg id="iconSun" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" stroke-linecap="round"/></svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a href="#" class="hidden rounded-full px-4 py-2 text-sm font-medium text-body transition-colors hover:bg-brand-500/10 sm:block">Logg inn</a>
+        <a href="#" class="rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-900">Lei ut</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────── Hero ───────────── -->
+  <section class="relative overflow-hidden pb-16 pt-28 sm:pt-36">
+    <div class="mesh absolute inset-0 -z-10 opacity-70 dark:opacity-40"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-[rgb(var(--surface))]"></div>
+
+    <!-- Flytende kategori-bobler -->
+    <div class="floaty absolute right-[8%] top-28 hidden rounded-3xl border border-line bg-surface/80 px-4 py-3 shadow-soft backdrop-blur lg:block">
+      <p class="text-xs text-muted">Mest leid denne uka</p>
+      <p class="font-display text-sm font-semibold text-body">🔧 Verktøy</p>
+    </div>
+    <div class="floaty absolute left-[6%] top-52 hidden rounded-3xl border border-line bg-surface/80 px-4 py-3 shadow-soft backdrop-blur lg:block" style="animation-delay:-3s">
+      <p class="text-xs text-muted">Nytt i Tromsø</p>
+      <p class="font-display text-sm font-semibold text-body">🏄 SUP-brett</p>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-1.5 text-sm text-body shadow-soft backdrop-blur">
+        <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+        Over 84 000 ting til leie i hele Norge
+      </div>
+
+      <h1 class="font-display text-4xl font-bold leading-[1.05] tracking-tight text-body sm:text-6xl">
+        Lei det du trenger.<br />
+        <span class="relative whitespace-nowrap">
+          <span class="text-brand-600 dark:text-brand-400">Lei ut det du eier.</span>
+          <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none"><path d="M2 9C60 3 130 2 298 7" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+      </h1>
+
+      <p class="mx-auto mt-7 max-w-xl text-lg text-muted">
+        Norges grønneste markedsplass for utleie. Spar penger, tjen på det du har, og ta vare på kloden.
+      </p>
+
+      <!-- Glassmorfisk søk -->
+      <div class="mx-auto mt-9 max-w-3xl rounded-[1.75rem] border border-white/40 bg-surface/70 p-2 shadow-glass backdrop-blur-xl dark:border-white/10">
+        <div class="grid gap-2 sm:grid-cols-[1.4fr_1fr_auto]">
+          <div class="flex items-center gap-2 rounded-3xl bg-surface-2 px-4">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-muted" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
+            <input placeholder="Hva vil du leie?" class="h-14 w-full bg-transparent text-sm text-body outline-none placeholder:text-muted" />
+          </div>
+          <div class="flex items-center gap-2 rounded-3xl bg-surface-2 px-4">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-muted" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <input placeholder="Hvor?" class="h-14 w-full bg-transparent text-sm text-body outline-none placeholder:text-muted" />
+          </div>
+          <button class="inline-flex h-14 items-center justify-center gap-2 rounded-3xl bg-brand-500 px-7 font-medium text-white shadow-glow transition-colors hover:bg-brand-600">
+            Søk
+          </button>
+        </div>
+      </div>
+
+      <!-- Populært -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
+        <span class="text-muted">Populært:</span>
+        <a href="#annonser" class="rounded-full border border-line bg-surface/60 px-3 py-1 text-body backdrop-blur transition-colors hover:border-brand-400/60">Tilhenger</a>
+        <a href="#annonser" class="rounded-full border border-line bg-surface/60 px-3 py-1 text-body backdrop-blur transition-colors hover:border-brand-400/60">Høytrykkspyler</a>
+        <a href="#annonser" class="rounded-full border border-line bg-surface/60 px-3 py-1 text-body backdrop-blur transition-colors hover:border-brand-400/60">Drone</a>
+        <a href="#annonser" class="rounded-full border border-line bg-surface/60 px-3 py-1 text-body backdrop-blur transition-colors hover:border-brand-400/60">Festtelt</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#annonser" class="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-forest px-8 font-medium text-white transition-transform hover:scale-[1.02]">
+          Utforsk annonser
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-line bg-surface px-8 font-medium text-body shadow-soft transition-colors hover:border-brand-400/60">
+          Lei ut noe
+        </a>
+      </div>
+    </div>
+
+    <!-- Nøkkeltall -->
+    <div id="stats" class="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-4 px-4 sm:grid-cols-4 sm:px-6"></div>
+  </section>
+
+  <!-- Tillitsstripe -->
+  <div class="border-y border-line bg-surface-2/60">
+    <div class="marquee-track mx-auto flex max-w-full overflow-hidden py-4">
+      <div class="marquee flex shrink-0 items-center gap-10 pr-10 text-sm font-medium text-muted">
+        <span>★ 4,9 / 5 fra 12 000 anmeldelser</span><span>•</span>
+        <span>🔒 Trygg betaling med Stripe</span><span>•</span>
+        <span>✅ Verifiserte brukere</span><span>•</span>
+        <span>🌍 1,9 mill. kg CO₂ spart</span><span>•</span>
+        <span>📍 Annonser i hele Norge</span><span>•</span>
+        <span>★ 4,9 / 5 fra 12 000 anmeldelser</span><span>•</span>
+        <span>🔒 Trygg betaling med Stripe</span><span>•</span>
+        <span>✅ Verifiserte brukere</span><span>•</span>
+        <span>🌍 1,9 mill. kg CO₂ spart</span><span>•</span>
+        <span>📍 Annonser i hele Norge</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Kategorier ───────────── -->
+  <section id="kategorier" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-semibold text-brand-600">Kategorier</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-body sm:text-4xl">Finn akkurat det du trenger</h2>
+      <p class="mt-3 text-muted">Åtte kategorier fylt med tusenvis av ting du kan leie i nærheten av deg.</p>
+    </div>
+    <div id="categories" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"></div>
+  </section>
+
+  <!-- ───────────── Annonser ───────────── -->
+  <section id="annonser" class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold text-brand-600">Utvalgte annonser</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-body sm:text-4xl">Populært akkurat nå</h2>
+      </div>
+      <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">
+        Se alle annonser
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Filterpiller -->
+    <div id="filters" class="mt-7 flex flex-wrap gap-2"></div>
+
+    <!-- Rutenett -->
+    <div id="listings" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  </section>
+
+  <!-- ───────────── Kart ───────────── -->
+  <section id="kart" class="bg-surface-2/60 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal max-w-2xl">
+        <p class="text-sm font-semibold text-brand-600">Kart</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-body sm:text-4xl">Utforsk annonser nær deg</h2>
+        <p class="mt-3 text-muted">Se hva som er tilgjengelig i ditt nabolag – fra Kristiansand til Tromsø.</p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div class="relative h-[380px] overflow-hidden rounded-4xl border border-line bg-surface sm:h-[480px]">
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-brand-700/10"></div>
+          <svg class="absolute inset-0 h-full w-full text-brand-700 opacity-[0.10]" aria-hidden="true">
+            <defs><pattern id="g" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="currentColor" stroke-width="0.6"/></pattern></defs>
+            <rect width="100%" height="100%" fill="url(#g)"/>
+          </svg>
+          <div id="mapPins" class="absolute inset-0"></div>
+        </div>
+
+        <div id="mapList" class="max-h-[480px] space-y-3 overflow-y-auto pr-1 no-scrollbar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Slik fungerer det ───────────── -->
+  <section id="slik" class="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold text-brand-600">Slik fungerer det</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-body sm:text-4xl">Enkelt fra start til slutt</h2>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="reveal rounded-4xl border border-line bg-surface p-7 shadow-soft">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 font-display text-xl font-bold text-brand-700">1</div>
+        <h3 class="mt-5 font-display text-xl font-semibold text-body">Finn</h3>
+        <p class="mt-2 text-muted">Søk blant tusenvis av annonser og finn akkurat det du trenger – når du trenger det.</p>
+      </div>
+      <div class="reveal rounded-4xl border border-line bg-surface p-7 shadow-soft" style="animation-delay:.1s">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 font-display text-xl font-bold text-brand-700">2</div>
+        <h3 class="mt-5 font-display text-xl font-semibold text-body">Book og betal</h3>
+        <p class="mt-2 text-muted">Velg datoer og betal trygt gjennom plattformen. Pengene holdes sikkert til alt er i orden.</p>
+      </div>
+      <div class="reveal rounded-4xl border border-line bg-surface p-7 shadow-soft" style="animation-delay:.2s">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 font-display text-xl font-bold text-brand-700">3</div>
+        <h3 class="mt-5 font-display text-xl font-semibold text-body">Hent</h3>
+        <p class="mt-2 text-muted">Møt utleier, hent gjenstanden og bruk den. Lever tilbake og legg igjen en anmeldelse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Bærekraft / tillit ───────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <div class="reveal overflow-hidden rounded-5xl bg-gradient-to-br from-forest to-brand-800 p-8 text-white sm:p-14">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="text-sm font-semibold text-brand-200">Bærekraft i praksis</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Del mer. Eie mindre.</h2>
+          <p class="mt-4 max-w-md text-brand-50/90">
+            Hver utleie betyr én ting færre som må produseres. Sammen bygger vi en sirkulær økonomi der ressursene brukes om igjen.
+          </p>
+          <div class="mt-8 grid grid-cols-3 gap-4">
+            <div><p class="font-display text-3xl font-bold">1,9M</p><p class="text-sm text-brand-100/80">kg CO₂ spart</p></div>
+            <div><p class="font-display text-3xl font-bold">84k+</p><p class="text-sm text-brand-100/80">aktive annonser</p></div>
+            <div><p class="font-display text-3xl font-bold">320k</p><p class="text-sm text-brand-100/80">brukere</p></div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="rounded-4xl bg-white/10 p-5 backdrop-blur">
+            <div class="flex items-center gap-1 text-sand">★★★★★</div>
+            <p class="mt-2 text-brand-50">«Jeg leier ut tilhengeren min når den står stille. Den tjener nå inn forsikringen og litt til.»</p>
+            <p class="mt-2 text-sm text-brand-100/70">— Markus H., utleier i Oslo</p>
+          </div>
+          <div class="rounded-4xl bg-white/10 p-5 backdrop-blur">
+            <div class="flex items-center gap-1 text-sand">★★★★★</div>
+            <p class="mt-2 text-brand-50">«Hentet en høytrykkspyler to kvartaler unna i stedet for å kjøpe ny. Smart og billig.»</p>
+            <p class="mt-2 text-sm text-brand-100/70">— Ingrid S., leietaker i Trondheim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Avsluttende CTA ───────────── -->
+  <section class="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+    <div class="reveal grid gap-4 sm:grid-cols-2">
+      <div class="rounded-5xl border border-line bg-surface p-8 shadow-soft sm:p-10">
+        <h3 class="font-display text-2xl font-bold text-body">Klar for å leie?</h3>
+        <p class="mt-2 text-muted">Opprett en gratis konto og finn det du trenger på minutter.</p>
+        <a href="#" class="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-brand-500 px-7 font-medium text-white shadow-glow transition-colors hover:bg-brand-600">Opprett konto</a>
+      </div>
+      <div class="rounded-5xl border border-line bg-forest p-8 text-white shadow-soft sm:p-10">
+        <h3 class="font-display text-2xl font-bold">Har du noe å leie ut?</h3>
+        <p class="mt-2 text-brand-50/80">Tjen penger på ting du allerede eier. Det tar to minutter å legge ut.</p>
+        <a href="#" class="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-white px-7 font-medium text-forest transition-transform hover:scale-[1.02]">Legg ut annonse</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Footer ───────────── -->
+  <footer class="border-t border-line bg-surface-2/50">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-white"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none"><path d="M12 21c5-2 8-6 8-11V5l-7 2c-3 1-5 3-5 6 0 3 2 5 4 6Z" fill="currentColor"/></svg></span>
+            <span class="font-display text-xl font-semibold text-body">GreenHub</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm text-muted">Norges grønneste markedsplass for utleie. Del mer, eie mindre.</p>
+          <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-700 dark:text-brand-300">🌱 Klimanøytral drift</div>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-body">Marked</p>
+          <ul class="mt-4 space-y-2 text-sm text-muted">
+            <li><a href="#annonser" class="hover:text-body">Alle annonser</a></li>
+            <li><a href="#kategorier" class="hover:text-body">Kategorier</a></li>
+            <li><a href="#kart" class="hover:text-body">Kart</a></li>
+            <li><a href="#" class="hover:text-body">Lei ut</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-body">Selskap</p>
+          <ul class="mt-4 space-y-2 text-sm text-muted">
+            <li><a href="#" class="hover:text-body">Om oss</a></li>
+            <li><a href="#" class="hover:text-body">Bærekraft</a></li>
+            <li><a href="#" class="hover:text-body">Karriere</a></li>
+            <li><a href="#" class="hover:text-body">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-body">Få nyheter</p>
+          <p class="mt-4 text-sm text-muted">Tips om utleie og nye funksjoner.</p>
+          <div class="mt-3 flex gap-2">
+            <input placeholder="din@epost.no" class="h-11 w-full rounded-full border border-line bg-surface px-4 text-sm text-body outline-none placeholder:text-muted focus:border-brand-500" />
+            <button class="h-11 shrink-0 rounded-full bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-600">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row">
+        <p>© 2026 GreenHub AS · Org.nr 925 123 456</p>
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-body">Personvern</a>
+          <a href="#" class="hover:text-body">Vilkår</a>
+          <a href="#" class="hover:text-body">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ───────── Data (speiler src/data/seed-data.ts) ─────────
+    const img = (id, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+    const fallback = (seed) => `https://picsum.photos/seed/greenhub-${seed}/900/650`;
+
+    const stats = [
+      { value: "84 000+", label: "aktive annonser" },
+      { value: "320 000", label: "registrerte brukere" },
+      { value: "1,9 mill.", label: "kg CO₂ spart" },
+      { value: "4,9 / 5", label: "snittvurdering" },
+    ];
+
+    const categories = [
+      { slug: "verktoy", name: "Verktøy", emoji: "🔧", count: 1240, tint: "from-amber-400/20 to-amber-500/5" },
+      { slug: "kjoretoy", name: "Kjøretøy", emoji: "🚗", count: 860, tint: "from-blue-400/20 to-blue-500/5" },
+      { slug: "camping", name: "Camping", emoji: "⛺", count: 540, tint: "from-emerald-400/20 to-emerald-500/5" },
+      { slug: "elektronikk", name: "Elektronikk", emoji: "💻", count: 720, tint: "from-violet-400/20 to-violet-500/5" },
+      { slug: "hageutstyr", name: "Hageutstyr", emoji: "🌱", count: 610, tint: "from-lime-400/20 to-lime-500/5" },
+      { slug: "sport-fritid", name: "Sport og fritid", emoji: "🚲", count: 980, tint: "from-cyan-400/20 to-cyan-500/5" },
+      { slug: "tilhenger", name: "Tilhenger", emoji: "🚚", count: 430, tint: "from-orange-400/20 to-orange-500/5" },
+      { slug: "festutstyr", name: "Festutstyr", emoji: "🎉", count: 320, tint: "from-pink-400/20 to-pink-500/5" },
+    ];
+
+    const listings = [
+      { slug:"bosch-slagdrill-18v", title:"Bosch slagdrill 18V med batteripakke", price:120, cat:"verktoy", city:"Oslo", lat:59.9139, lng:10.7522, rating:4.9, count:37, owner:"Markus H.", id:"1599901860904-17e6ed7083a0" },
+      { slug:"tilhenger-750kg-tipp", title:"Tilhenger 750 kg med tippfunksjon", price:200, cat:"tilhenger", city:"Bergen", lat:60.3913, lng:5.3221, rating:4.8, count:54, owner:"Vestland Utleie AS", id:"1605152276897-4f618f831968" },
+      { slug:"familie-telt-4-personer", title:"Familietelt for 4 personer + soveutstyr", price:150, cat:"camping", city:"Trondheim", lat:63.4305, lng:10.3951, rating:4.7, count:22, owner:"Ingrid S.", id:"1504280390367-361c6d9f38f4" },
+      { slug:"dji-mavic-3-drone", title:"DJI Mavic 3 drone med 4K-kamera", price:350, cat:"elektronikk", city:"Stavanger", lat:58.969, lng:5.7331, rating:5.0, count:18, owner:"Jonas R.", id:"1473968512647-3e447244af8f" },
+      { slug:"elektrisk-gressklipper", title:"Elektrisk gressklipper – batteridrevet", price:90, cat:"hageutstyr", city:"Kristiansand", lat:58.1467, lng:7.9956, rating:4.6, count:29, owner:"Sørlandshagen", id:"1589923188900-85dae523342b" },
+      { slug:"sup-paddleboard", title:"Stand up paddleboard (SUP) – oppblåsbart", price:175, cat:"sport-fritid", city:"Tromsø", lat:69.6492, lng:18.9553, rating:4.9, count:41, owner:"Nord SUP", id:"1526188717906-ab4a2f949f6f" },
+      { slug:"hoytrykkspyler-karcher", title:"Høytrykkspyler Kärcher K5 Premium", price:110, cat:"hageutstyr", city:"Drammen", lat:59.7439, lng:10.2045, rating:4.8, count:33, owner:"Petter K.", id:"1558618666-fcd25c85cd64" },
+      { slug:"festtelt-6x12", title:"Festtelt 6×12 m med gulv og lys", price:800, cat:"festutstyr", city:"Bergen", lat:60.3725, lng:5.3491, rating:4.7, count:15, owner:"Fest & Form AS", id:"1519671482749-fd09be7ccebf" },
+      { slug:"elsykkel-terreng", title:"Elsykkel terrengsykkel – fulldempet", price:250, cat:"sport-fritid", city:"Oslo", lat:59.9261, lng:10.7166, rating:4.9, count:62, owner:"Anders L.", id:"1485965120184-e220f721d03e" },
+      { slug:"projektor-4k-lerret", title:'4K-projektor med 120" lerret', price:200, cat:"elektronikk", city:"Trondheim", lat:63.4297, lng:10.3933, rating:4.8, count:27, owner:"Maria T.", id:"1478720568477-152d9b164e26" },
+      { slug:"varebil-ford-transit", title:"Varebil Ford Transit – stor lastekapasitet", price:650, cat:"kjoretoy", city:"Oslo", lat:59.9075, lng:10.7669, rating:4.9, count:88, owner:"Oslo Bilutleie AS", id:"1632823471565-1ecb6d6a3d6f" },
+      { slug:"dj-lydanlegg-pakke", title:"DJ-pakke med lydanlegg og lys", price:450, cat:"festutstyr", city:"Stavanger", lat:58.9701, lng:5.7333, rating:4.6, count:12, owner:"Rogaland Event", id:"1571266028243-d220c9c3b31f" },
+    ];
+
+    const kr = (n) => new Intl.NumberFormat("nb-NO").format(n) + " kr";
+    const catName = (slug) => (categories.find(c => c.slug === slug) || {}).name || "";
+    const favs = new Set();
+
+    // ───────── Render: stats ─────────
+    document.getElementById("stats").innerHTML = stats.map(s => `
+      <div class="rounded-3xl border border-line bg-surface/70 p-5 text-center shadow-soft backdrop-blur">
+        <p class="font-display text-2xl font-bold text-body sm:text-3xl">${s.value}</p>
+        <p class="mt-1 text-sm text-muted">${s.label}</p>
+      </div>`).join("");
+
+    // ───────── Render: categories ─────────
+    document.getElementById("categories").innerHTML = categories.map(c => `
+      <a href="#annonser" data-cat="${c.slug}" class="group relative overflow-hidden rounded-4xl border border-line bg-gradient-to-br ${c.tint} p-6 transition-all hover:-translate-y-1 hover:shadow-lift">
+        <div class="text-3xl transition-transform group-hover:scale-110">${c.emoji}</div>
+        <h3 class="mt-4 font-display text-lg font-semibold text-body">${c.name}</h3>
+        <p class="mt-1 text-sm text-muted">${new Intl.NumberFormat("nb-NO").format(c.count)} annonser</p>
+        <svg viewBox="0 0 24 24" class="absolute right-5 top-6 h-5 w-5 -translate-x-2 text-brand-600 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>`).join("");
+
+    // ───────── Render: filter pills ─────────
+    const filterWrap = document.getElementById("filters");
+    let activeFilter = "alle";
+    function renderFilters() {
+      const pills = [{ slug: "alle", name: "Alle" }, ...categories];
+      filterWrap.innerHTML = pills.map(p => `
+        <button data-filter="${p.slug}" class="rounded-full border px-4 py-2 text-sm font-medium transition-all ${activeFilter === p.slug ? "border-brand-500 bg-brand-500 text-white shadow-glow" : "border-line bg-surface text-muted hover:border-brand-400/60 hover:text-body"}">${p.name}</button>`).join("");
+      filterWrap.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { activeFilter = b.dataset.filter; renderFilters(); renderListings(); });
+    }
+
+    // ───────── Render: listing cards ─────────
+    function cardHTML(l, priority) {
+      const isFav = favs.has(l.slug);
+      return `
+      <article class="group relative flex flex-col overflow-hidden rounded-4xl border border-line bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+        <a href="#" class="relative block aspect-[4/3] overflow-hidden">
+          <img src="${img(l.id)}" onerror="this.onerror=null;this.src='${fallback(l.slug)}'" alt="${l.title}" ${priority ? "" : 'loading="lazy"'} class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-60"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-body backdrop-blur">${catName(l.cat)}</span>
+        </a>
+        <button data-fav="${l.slug}" aria-label="Favoritt" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-surface/90 backdrop-blur transition-transform hover:scale-110 active:scale-95">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 transition-all ${isFav ? "scale-110" : ""}" fill="${isFav ? "#f43f5e" : "none"}" stroke="${isFav ? "#f43f5e" : "currentColor"}" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.5 9 2 5.5 5.5 5.5 7.5 5.5 9 7 12 9c3-2 4.5-3.5 6.5-3.5C22 5.5 23.5 9 21.5 12.5 19 16.65 12 21 12 21Z"/></svg>
+        </button>
+        <div class="flex flex-1 flex-col p-4">
+          <h3 class="truncate font-display text-base font-semibold text-body group-hover:text-brand-700 dark:group-hover:text-brand-300">${l.title}</h3>
+          <p class="mt-1 inline-flex items-center gap-1 text-sm text-muted">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            ${l.city}
+          </p>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 text-sm"><span class="text-sand">★</span><span class="font-semibold text-body">${l.rating.toFixed(1)}</span><span class="text-muted">(${l.count})</span></span>
+            <span class="text-xs font-medium text-brand-600">Verifisert</span>
+          </div>
+          <div class="mt-4 flex items-end justify-between border-t border-line pt-4">
+            <div><span class="font-display text-xl font-semibold text-body">${kr(l.price)}</span><span class="text-sm text-muted"> / dag</span></div>
+            <span class="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-semibold text-brand-700 transition-colors group-hover:bg-brand-500 group-hover:text-white dark:text-brand-300">Lei nå</span>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderListings() {
+      const list = activeFilter === "alle" ? listings : listings.filter(l => l.cat === activeFilter);
+      const wrap = document.getElementById("listings");
+      wrap.innerHTML = list.map((l, i) => cardHTML(l, i < 4)).join("");
+      wrap.querySelectorAll("[data-fav]").forEach(b => b.onclick = (e) => { e.preventDefault(); toggleFav(b.dataset.fav); });
+    }
+
+    // ───────── Render: map ─────────
+    function project(lat, lng) {
+      const minLat=57.5,maxLat=71.5,minLng=4,maxLng=31;
+      const x=((lng-minLng)/(maxLng-minLng))*100;
+      const y=(1-(lat-minLat)/(maxLat-minLat))*100;
+      return { x: Math.max(5,Math.min(95,x)), y: Math.max(7,Math.min(93,y)) };
+    }
+    let activePin = listings[0].slug;
+    function renderMap() {
+      const pinsWrap = document.getElementById("mapPins");
+      pinsWrap.innerHTML = listings.map(l => {
+        const { x, y } = project(l.lat, l.lng);
+        const on = activePin === l.slug;
+        return `<button data-pin="${l.slug}" style="left:${x}%;top:${y}%" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-xs font-semibold shadow-lift transition-all ${on ? "z-20 scale-110 bg-brand-500 text-white" : "z-10 bg-surface text-body hover:bg-brand-500/10"}">${kr(l.price)}</button>`;
+      }).join("");
+      pinsWrap.querySelectorAll("[data-pin]").forEach(b => b.onmouseenter = b.onclick = () => { activePin = b.dataset.pin; renderMap(); });
+
+      document.getElementById("mapList").innerHTML = listings.map(l => {
+        const on = activePin === l.slug;
+        return `<a href="#" data-listitem="${l.slug}" class="flex gap-3 rounded-3xl border bg-surface p-3 transition-all ${on ? "border-brand-500 shadow-soft" : "border-line hover:border-brand-400/60"}">
+          <div class="h-20 w-24 flex-none overflow-hidden rounded-2xl"><img src="${img(l.id,400)}" onerror="this.onerror=null;this.src='${fallback(l.slug)}'" alt="${l.title}" loading="lazy" class="h-full w-full object-cover"/></div>
+          <div class="min-w-0 flex-1">
+            <h3 class="truncate font-display text-sm font-semibold text-body">${l.title}</h3>
+            <p class="mt-0.5 text-xs text-muted">${l.city}</p>
+            <div class="mt-1.5 flex items-center justify-between">
+              <span class="text-xs"><span class="text-sand">★</span> <span class="font-semibold text-body">${l.rating.toFixed(1)}</span> <span class="text-muted">(${l.count})</span></span>
+              <span class="font-display text-sm font-semibold text-body">${kr(l.price)}</span>
+            </div>
+          </div></a>`;
+      }).join("");
+      document.getElementById("mapList").querySelectorAll("[data-listitem]").forEach(a => a.onmouseenter = () => { activePin = a.dataset.listitem; renderMap(); });
+    }
+
+    // ───────── Favoritter ─────────
+    function toggleFav(slug) {
+      if (favs.has(slug)) favs.delete(slug); else favs.add(slug);
+      const c = document.getElementById("favCount");
+      c.textContent = favs.size;
+      c.classList.toggle("hidden", favs.size === 0);
+      c.classList.toggle("flex", favs.size > 0);
+      renderListings();
+    }
+
+    // ───────── Kategori-klikk filtrerer ─────────
+    document.getElementById("categories").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-cat]");
+      if (!a) return;
+      activeFilter = a.dataset.cat; renderFilters(); renderListings();
+    });
+
+    // ───────── Tema ─────────
+    const themeBtn = document.getElementById("themeBtn");
+    const sun = document.getElementById("iconSun"), moon = document.getElementById("iconMoon");
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      sun.classList.toggle("hidden", !dark);
+      moon.classList.toggle("hidden", dark);
+    }
+    applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains("dark"));
+
+    // ───────── Navbar glass på scroll ─────────
+    const nav = document.getElementById("nav");
+    function onScroll() {
+      if (window.scrollY > 16) nav.className = "fixed inset-x-0 top-0 z-50 transition-all duration-300 border-b border-line bg-[rgb(var(--surface))]/80 backdrop-blur-xl";
+      else nav.className = "fixed inset-x-0 top-0 z-50 transition-all duration-300";
+    }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+    // ───────── Scroll-reveal ─────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Init
+    renderFilters(); renderListings(); renderMap();
+  </script>
+</body>
+</html>
